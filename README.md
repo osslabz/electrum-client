@@ -6,7 +6,7 @@ Electrum Client
 [![Reproducible Builds](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/jvm-repo-rebuild/reproducible-central/master/content/net/osslabz/electrum-client/badge.json)](https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/net/osslabz/electrum-client/README.md)
 [![Maven Central](https://img.shields.io/maven-central/v/net.osslabz/electrum-client?label=Maven%20Central)](https://central.sonatype.com/artifact/net.osslabz/electrum-client)
 
-A basic Electrum Client for Java/JVM-based languages using JSON-RPC.
+JSON-RPC client for Electrum servers, built on Java NIO.
 
 Current release:
 
