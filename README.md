@@ -63,3 +63,11 @@ search that repository by default, so a build that wants a snapshot declares it:
     </repository>
 </repositories>
 ```
+
+## Development
+
+The test tagged `live` queries a public Electrum server and is excluded from the build. Run it with:
+
+```
+mvn test -Dsurefire.excluded.groups=none
+```
