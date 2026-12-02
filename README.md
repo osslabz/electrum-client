@@ -18,6 +18,31 @@ Current release:
 </dependency>
 ```
 
+Usage
+-----
+
+```java
+import java.io.IOException;
+import java.util.List;
+import net.osslabz.bitcoin.Network;
+import net.osslabz.electrum.ElectrumClient;
+import net.osslabz.electrum.result.ServerVersion;
+import net.osslabz.electrum.result.TxListEntry;
+
+class Example {
+
+    void query() throws IOException {
+        try (ElectrumClient client = new ElectrumClient(Network.MAIN_NET, "blockstream.info", 110)) {
+            ServerVersion version = client.getServerVersion();
+            List<TxListEntry> history = client.addressGetHistory("bc1qe5adquf84x5hss2kwz05f4xy4jglc5ldyjuldt");
+            System.out.println(version.name() + ": " + history.size() + " transactions");
+        }
+    }
+}
+```
+
+`Network` comes from `net.osslabz.bitcoin` in [bitcoin-commons](https://github.com/osslabz/bitcoin-commons).
+
 Snapshots
 ---------
 
