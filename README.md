@@ -1,5 +1,5 @@
-Electrum Client
-===============
+# Electrum Client
+
 [![License](https://img.shields.io/github/license/osslabz/electrum-client)](LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/osslabz/electrum-client/build-on-push.yml?branch=dev&label=build&logo=git)](https://github.com/osslabz/electrum-client/actions/workflows/build-on-push.yml)
 [![Release](https://img.shields.io/github/actions/workflow/status/osslabz/electrum-client/release.yml?branch=dev&label=release&logo=semanticrelease)](https://github.com/osslabz/electrum-client/actions/workflows/release.yml)
@@ -8,7 +8,9 @@ Electrum Client
 
 JSON-RPC client for Electrum servers, built on Java NIO.
 
-Current release:
+## Installation
+
+Requires Java 21 or later.
 
 ```xml
 <dependency>
@@ -18,8 +20,27 @@ Current release:
 </dependency>
 ```
 
-Usage
------
+### Snapshots
+
+Every push to `dev` publishes the next version as a `-SNAPSHOT` to Central's snapshot repository. Maven doesn't
+search that repository by default, so a build that wants a snapshot declares it:
+
+```xml
+<repositories>
+    <repository>
+        <id>central-snapshots</id>
+        <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+        <releases>
+            <enabled>false</enabled>
+        </releases>
+        <snapshots>
+            <enabled>true</enabled>
+        </snapshots>
+    </repository>
+</repositories>
+```
+
+## Usage
 
 ```java
 import java.io.IOException;
@@ -43,33 +64,12 @@ class Example {
 
 `Network` comes from `net.osslabz.bitcoin` in [bitcoin-commons](https://github.com/osslabz/bitcoin-commons).
 
-Snapshots
----------
-
-Every push to `dev` publishes the next version as a `-SNAPSHOT` to Central's snapshot repository. Maven doesn't
-search that repository by default, so a build that wants a snapshot declares it:
-
-```xml
-<repositories>
-    <repository>
-        <id>central-snapshots</id>
-        <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-        <releases>
-            <enabled>false</enabled>
-        </releases>
-        <snapshots>
-            <enabled>true</enabled>
-        </snapshots>
-    </repository>
-</repositories>
-```
-
 ## Development
 
-The test tagged `live` queries a public Electrum server and is excluded from the build. Run it with:
+Tests tagged `live` call a public Electrum server and are excluded from the build. Run them with:
 
-```
-mvn test -Dsurefire.excluded.groups=none
+```bash
+mvn test -Dgroups=live -Dsurefire.excluded.groups=
 ```
 
 ## License
