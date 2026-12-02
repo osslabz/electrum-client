@@ -71,3 +71,7 @@ The test tagged `live` queries a public Electrum server and is excluded from the
 ```
 mvn test -Dsurefire.excluded.groups=none
 ```
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
