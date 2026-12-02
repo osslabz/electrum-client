@@ -7,7 +7,7 @@
     <version>1.0.1-SNAPSHOT</version>
 
     <name>${project.groupId}:${project.artifactId}</name>
-    <description>A Electrum (JSON-RPC) client using JAVA NIO.</description>
+    <description>JSON-RPC client for Electrum servers, built on Java NIO.</description>
     <url>https://github.com/osslabz/electrum-client</url>
 
     <properties>
